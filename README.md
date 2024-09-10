@@ -183,6 +183,8 @@ Grand Total
 
 200
 
+h/t https://github.com/bandelin/CS3030---Scripting-Languages/blob/master/flog and https://github.com/mickzeller/WSU-Assignments/blob/master/CS%203030%20-%20Scripting%20Languages/Lab%203/flog
+
 --------------------------------------------------------------------------------------------------------------------------
 == We're Using GitHub Under Protest ==
 
