@@ -1,0 +1,31 @@
+#!/bin/bash
+# Kevin Bell
+# Lab 3 - Failed Login Report
+# CS 3030 - Scripting Languages
+
+# Check if a logfile is specified
+if [ -z "$1" ]; then
+    echo "Usage: flog LOGFILE"
+    exit 1
+fi
+
+# Extract relevant lines and replace "invalid" with "<UNKNOWN>"
+grep 'Failed password for ' "$1" | sed -n 's/.*Failed password for \([a-zA-Z0-9_]*\) .*/\1/p' | \
+sed 's/invalid/\&lt;UNKNOWN\&gt;/' > /tmp/flog_step1
+
+# Sort, count occurrences, and sort again by count (descending) then by user (ascending)
+sort /tmp/flog_step1 | uniq -c | sort -k1,1nr -k2,2 > /tmp/flog_step2
+
+# Begin HTML output
+printf "<html>\n<body><h1>Failed Login Attempts Report as of $(date)</h1>\n"
+
+# Print each line in the correct format with commas for numbers
+while read count user; do
+    printf "<br /> %'d %s\n" "$count" "$user"
+done < /tmp/flog_step2
+
+# End HTML output
+printf "</body></html>\n"
+
+# Cleanup
+rm /tmp/flog_step1 /tmp/flog_step2
